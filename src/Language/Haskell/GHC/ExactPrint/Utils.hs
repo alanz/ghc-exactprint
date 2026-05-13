@@ -48,29 +48,32 @@ module Language.Haskell.GHC.ExactPrint.Utils
     where
 
 import Control.Monad (when)
--- import Control.Monad.State.Lazy
-import GHC.Utils.Monad.State.Strict
-import Data.Data hiding ( Fixity )
+import Control.Monad.State.Strict
 import Data.Function
-import Data.Generics.Aliases
-import Data.Generics.Schemes
-import Data.List
-import qualified Data.Map.Strict as Map
 
-import qualified GHC
-import GHC hiding (EpaComment)
-import GHC.Base (NonEmpty(..))
-import GHC.Data.FastString
-import GHC.Driver.Ppr
 import GHC.Hs.Dump
-import GHC.Parser.Lexer (allocateComments)
+
+import GHC hiding (EpaComment)
+import qualified GHC
 import GHC.Types.Name
 import GHC.Types.Name.Reader
 import GHC.Types.SrcLoc
+import GHC.Driver.Ppr
+import GHC.Data.FastString
+import GHC.Base (NonEmpty(..))
+import GHC.Parser.Lexer (allocateComments)
+
+import Data.Data hiding ( Fixity )
+import Data.List (sortBy, partition)
+import qualified Data.Map.Strict as Map
+
+import Debug.Trace
 
 import Language.Haskell.GHC.ExactPrint.Types
 
-import Debug.Trace
+import Data.Generics.Aliases
+import Data.Generics.Schemes
+
 
 -- ---------------------------------------------------------------------
 
@@ -559,9 +562,10 @@ sortEpaComments cs = sortBy cmp cs
 
 -- | Makes a comment which originates from a specific keyword.
 mkKWComment :: String -> NoCommentsLocation -> Comment
-mkKWComment kw (EpaSpan (RealSrcSpan ss mb)) = Comment kw (EpaSpan (RealSrcSpan ss mb)) ss (Just kw)
-mkKWComment kw (EpaSpan (UnhelpfulSpan _))   = Comment kw (EpaDelta noSrcSpan (SameLine 0) NoComments) placeholderRealSpan (Just kw)
 mkKWComment kw (EpaDelta ss dp cs)           = Comment kw (EpaDelta ss dp cs) placeholderRealSpan (Just kw)
+mkKWComment kw (EpaSpan (RealSrcSpan ss mb)) = Comment kw (EpaSpan (RealSrcSpan ss mb)) ss (Just kw)
+mkKWComment kw (EpaSpan _)                   = Comment kw (EpaDelta noSrcSpan (SameLine 0) NoComments) placeholderRealSpan (Just kw)
+
 
 sortAnchorLocated :: [GenLocated EpaLocation a] -> [GenLocated EpaLocation a]
 sortAnchorLocated = sortBy (compare `on` (epaLocationRealSrcSpan . getLoc))

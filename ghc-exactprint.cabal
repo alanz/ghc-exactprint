@@ -1,12 +1,12 @@
 cabal-version:       2.4
 name:                ghc-exactprint
-version:             1.14.4.0
+version:             1.15.0.0
 synopsis:            ExactPrint for GHC
 description:         Using the API Annotations available from GHC 9.2.1, this
                      library provides a means to round trip any code that can
                      be compiled by GHC, currently excluding lhs files.
                      .
-                     Note: requires GHC 9.14.*. For earlier GHC
+                     Note: requires GHC 10.*. For earlier GHC
                      versions see lower version numbers.
                      .
 
@@ -16,7 +16,7 @@ author:              Alan Zimmerman, Matthew Pickering
 maintainer:          alan.zimm@gmail.com
 category:            Development
 build-type:          Simple
-tested-with:         GHC == 9.14.1, GHC == 9.14.2
+tested-with:         GHC == 10.1.1
 extra-doc-files:     ChangeLog
 extra-source-files:  tests/examples/failing/*.hs
                      tests/examples/failing/*.hs.bad
@@ -59,13 +59,13 @@ library
   build-depends:       base >=4.22 && <4.23
                      , containers >= 0.5  && < 0.9
                      , extra
-                     , ghc       >= 9.14 && < 9.15
-                     , ghc-boot  >= 9.14 && < 9.15
+                     , ghc       >= 10.0 && < 10.2
+                     , ghc-boot  >= 10.0 && < 10.2
                      , mtl       >= 2.3 && < 2.5
                      , syb       >= 0.5 && < 0.8
 
   default-language:    Haskell2010
-  if impl (ghc < 9.12)
+  if impl (ghc < 9.14)
     buildable: False
 
 Test-Suite test
@@ -90,7 +90,7 @@ Test-Suite test
                      , Diff
                      , directory >= 1.2
                      , filepath  >= 1.4
-                     , ghc       >= 9.14
+                     , ghc       >= 10.0
                      , ghc-paths  >= 0.1
                      , syb        >= 0.5
                      , silently   >= 1.2
@@ -119,7 +119,7 @@ executable roundtrip
                , directory  < 1.4
                , extra      < 1.9
                , filepath   < 1.6
-               , ghc        >= 9.14 && < 9.15
+               , ghc        >= 10.0 && < 10.2
                , ghc-exactprint
                , ghc-paths  < 0.2
                , time       < 1.16
@@ -140,7 +140,7 @@ executable static
                  , directory < 1.4
                  , extra     < 1.9
                  , filepath  < 1.6
-                 , ghc       >= 9.14 && < 9.15
+                 , ghc       >= 10.0 && < 10.2
                  , Diff      < 1.1
     buildable: True
   else
@@ -159,7 +159,7 @@ executable static
 --                  , directory
 --                  , extra
 --                  , filepath
---                  , ghc       >= 9.12
+--                  , ghc       >= 10.0
 --                  , HUnit
 --                  , text   >= 1.2.2
 --                  , turtle >= 1.3.0

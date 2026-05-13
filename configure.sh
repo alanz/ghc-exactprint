@@ -278,4 +278,9 @@ rm -fr dist*
 #--------------------------------------------------------------------
 #- GHC 9.14.2
 
-cabal configure -fdev -froundtrip --with-compiler=/opt/ghc/9.14.2/bin/ghc
+# cabal configure -fdev -froundtrip --with-compiler=/home/alanz/.ghcup/bin/ghc-9.14.0.20251007
+
+#--------------------------------------------------------------------
+#- GHC 10.1.1
+
+cabal configure -fdev -froundtrip --with-compiler=/opt/ghc/10.0.0.20261210/bin/ghc --allow-newer
