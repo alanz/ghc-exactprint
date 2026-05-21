@@ -692,6 +692,7 @@ class (Typeable a) => ExactPrint a where
 -- Start of utility functions
 -- ---------------------------------------------------------------------
 
+-- TODO:AZ: Rename to be printSourceText
 printSourceTextAA :: (Monad m, Monoid w) => SourceText -> String -> EP w m ()
 printSourceTextAA (NoSourceText) txt   = printStringAdvanceA  txt >> return ()
 printSourceTextAA (SourceText   txt) _ = printStringAdvanceA  (unpackFS txt) >> return ()
