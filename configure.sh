@@ -273,5 +273,9 @@ rm -fr dist*
 # cabal configure -fdev -froundtrip --with-compiler=/opt/ghc/9.14.0.20250902/bin/ghc --allow-newer
 # cabal configure -fdev -froundtrip --with-compiler=/opt/ghc/9.14.0.20250902/bin/ghc
 
-cabal configure -fdev -froundtrip --with-compiler=ghc-9.14.1
+# cabal configure -fdev -froundtrip --with-compiler=ghc-9.14.1
 
+#--------------------------------------------------------------------
+#- GHC 9.14.2
+
+cabal configure -fdev -froundtrip --with-compiler=/opt/ghc/9.14.2/bin/ghc

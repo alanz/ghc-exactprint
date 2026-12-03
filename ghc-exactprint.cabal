@@ -1,6 +1,6 @@
 cabal-version:       2.4
 name:                ghc-exactprint
-version:             1.14.3.0
+version:             1.14.4.0
 synopsis:            ExactPrint for GHC
 description:         Using the API Annotations available from GHC 9.2.1, this
                      library provides a means to round trip any code that can
@@ -16,7 +16,7 @@ author:              Alan Zimmerman, Matthew Pickering
 maintainer:          alan.zimm@gmail.com
 category:            Development
 build-type:          Simple
-tested-with:         GHC == 9.14.1
+tested-with:         GHC == 9.14.1, GHC == 9.14.2
 extra-doc-files:     ChangeLog
 extra-source-files:  tests/examples/failing/*.hs
                      tests/examples/failing/*.hs.bad
@@ -98,6 +98,7 @@ Test-Suite test
   if flag (dev)
       build-depends:
                      mtl        >= 2.2.1
+                   , extra      < 1.9
   else
       build-depends: ghc-exactprint
   if impl (ghc < 9.14)
