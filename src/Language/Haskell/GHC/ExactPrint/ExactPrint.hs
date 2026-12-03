@@ -1,3 +1,4 @@
+{-# LANGUAGE CPP                  #-}
 {-# LANGUAGE BangPatterns         #-}
 {-# LANGUAGE BlockArguments       #-}
 {-# LANGUAGE DataKinds            #-}
@@ -2034,6 +2035,27 @@ instance ExactPrint (RuleDecl GhcPs) where
 
 markActivation :: (Monad m, Monoid w)
   => ActivationAnn -> Activation -> EP w m ActivationAnn
+#if MIN_VERSION_GLASGOW_HASKELL(9, 14, 2, 0)
+markActivation (ActivationAnn o src c t v) act = do
+  case act of
+    ActiveBefore phase -> do
+      o' <- markEpToken o --  '['
+      t' <- mapM markEpToken t -- ~
+      v' <- mapM (\val -> printStringAtAA val (toSourceTextWithSuffix src (show phase) "")) v
+      c' <- markEpToken c -- ']'
+      return (ActivationAnn o' src c' t' v')
+    ActiveAfter phase -> do
+      o' <- markEpToken o --  '['
+      v' <- mapM (\val -> printStringAtAA val (toSourceTextWithSuffix src (show phase) "")) v
+      c' <- markEpToken c -- ']'
+      return (ActivationAnn o' src c' t v')
+    NeverActive -> do
+      o' <- markEpToken o --  '['
+      t' <- mapM markEpToken t -- ~
+      c' <- markEpToken c -- ']'
+      return (ActivationAnn o' src c' t' v)
+    _ -> return (ActivationAnn o src c t v)
+#else
 markActivation (ActivationAnn o c t v) act = do
   case act of
     ActiveBefore src phase -> do
@@ -2053,6 +2075,7 @@ markActivation (ActivationAnn o c t v) act = do
       c' <- markEpToken c -- ']'
       return (ActivationAnn o' c' t' v)
     _ -> return (ActivationAnn o c t v)
+#endif
 
 -- ---------------------------------------------------------------------
 
